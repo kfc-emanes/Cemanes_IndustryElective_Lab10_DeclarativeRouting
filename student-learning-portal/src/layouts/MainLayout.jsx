@@ -1,12 +1,18 @@
 import { useEffect } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 
 export default function MainLayout() {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
-  // Route-aware document title update
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  // document title update
   useEffect(() => {
     const path = location.pathname;
     if (path === '/') document.title = 'Home | Student Learning Portal';
@@ -38,7 +44,7 @@ export default function MainLayout() {
           {user ? (
             <>
               <span className="user-pill">Hi, {user.name}</span>
-              <button type="button" className="btn btn-outline" onClick={logout}>
+              <button type="button" className="btn btn-outline" onClick={handleLogout}>
                 Logout
               </button>
             </>
